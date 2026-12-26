@@ -1,0 +1,62 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build & deployment output
+dist/
+dist-ssr/
+coverage/
+.cache/
+.vercel/
+*.local
+
+# Environment & Secret files (NEVER commit)
+.env
+.env.*
+!.env.example
+.envrc
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.secret
+*.secrets
+secrets/
+credentials*.json
+service-account*.json
+auth.json
+
+# Supabase CLI local state & temp files
+supabase/.temp/
+supabase/.branches/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Temporary & backup files
+tmp/
+temp/
+*.tmp
+*.temp
+*.bak
+*.orig
+
+# Editor & OS files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #0e0e0f;
+  --color-obsidian-soft: #141416;
+  --color-obsidian-elevated: #19191c;
+  --color-ivory: #f3ebdd;
+  --color-ivory-muted: #c2b8a8;
+  --color-ivory-subtle: #9a9082;
+  --color-gold: #c8a45d;
+  --color-gold-light: #d9bc82;
+  --color-copper: #a8684a;
+
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: #0e0e0f;
+    color: #f3ebdd;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #0e0e0f;
+    color: #f3ebdd;
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+  }
+
+  /* Accessible, consistent visible focus ring across interactive controls */
+  :focus-visible {
+    outline: 2px solid #c8a45d;
+    outline-offset: 3px;
+  }
+
+  /* Style native date picker calendar indicator for dark surfaces */
+  input[type="date"] {
+    color-scheme: dark;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.84) sepia(0.22) saturate(0.8) hue-rotate(5deg);
+    cursor: pointer;
+    opacity: 0.85;
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator:hover {
+    opacity: 1;
+  }
+}
+
+/* Custom hairline utility and subtle editorial grain */
+.hairline-t {
+  border-top: 1px solid rgba(243, 235, 221, 0.14);
+}
+
+.hairline-b {
+  border-bottom: 1px solid rgba(243, 235, 221, 0.14);
+}
+
+.hairline-border {
+  border: 1px solid rgba(243, 235, 221, 0.14);
+}
+
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.editorial-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-link:hover::after,
+.editorial-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Subtle luxury scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0e0e0f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(200, 164, 93, 0.35);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(200, 164, 93, 0.55);
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
